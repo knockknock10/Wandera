@@ -1,10 +1,14 @@
 const Listing = require("../models/listing");
+const ExpressError = require("../utils/ExpressError.js");
 const { cloudinary } = require("../cloudconfig.js");
 const googlemapkey = process.env.GOOGLE_MAPS_API_KEY;
 const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 module.exports.index = async (req, res) => {
     const { q } = req.query;
+    if (q !== undefined && typeof q !== "string") {
+        throw new ExpressError(400, "Search query must be a single string");
+    }
     // Cap search length and escape regex metacharacters so user input is
     // treated as a literal substring (no regex injection / ReDoS).
     const term = q && q.trim().slice(0, 100);
