@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'controllers/listings.js'
+      - 'models/listing.js'
+      - 'models/review.js'
+      - 'cloudconfig.js'
+      - 'utils/ExpressError.js'
       - 'tests/listingSearch.test.js'
       - 'package*.json'
       - '.github/workflows/listing-search.yml'
@@ -10,6 +14,10 @@ on:
     branches: [main]
     paths:
       - 'controllers/listings.js'
+      - 'models/listing.js'
+      - 'models/review.js'
+      - 'cloudconfig.js'
+      - 'utils/ExpressError.js'
       - 'tests/listingSearch.test.js'
       - 'package*.json'
       - '.github/workflows/listing-search.yml'
