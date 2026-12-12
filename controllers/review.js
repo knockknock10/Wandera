@@ -20,10 +20,13 @@ module.exports.createReview = async (req, res) => {
 module.exports.destroyReview = async (req, res) => {
     let { id, reviewId } = req.params;
 
-    await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
+    const listing = await Listing.findOneAndUpdate(
+        { _id: id, reviews: reviewId },
+        { $pull: { reviews: reviewId } }
+    );
+    if (!listing) throw new ExpressError(404, "Review not found for this listing");
     await Review.findByIdAndDelete(reviewId);
 
     req.flash("success", "Review Deleted!");
     res.redirect(`/listings/${id}`);
 }
-  
